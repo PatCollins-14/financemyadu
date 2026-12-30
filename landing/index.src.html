@@ -495,11 +495,20 @@ footer .eho img{width:44px;height:auto;flex:none}
 .prequal-embed iframe{display:block;width:100%!important;min-height:640px;border:0!important;background:#fff!important;border-radius:0;overflow:hidden}
 .prequal-legal{margin:0;padding:10px 16px 16px;font:500 13px/1.45 var(--sans);color:var(--muted);text-align:center}
 .prequal-legal a{color:var(--navy-2);font-weight:600;text-underline-offset:2px}
-.prequal-thanks{padding:28px 24px 32px;text-align:left;background:#fff}
-.prequal-thanks-lead{margin:0 0 12px;font:700 22px/1.25 var(--serif);color:var(--navy-deep)}
-.prequal-thanks p{margin:0 0 12px;font:500 16px/1.5 var(--sans);color:var(--ink)}
-.prequal-thanks ol{margin:0 0 14px;padding:0;list-style:none;color:var(--ink);font:500 16px/1.5 var(--sans)}
-.prequal-thanks li{margin:0 0 6px}
+.prequal-thanks{padding:22px 20px 24px;text-align:left;background:#fff}
+.prequal-thanks-lead{margin:0 0 6px;font:700 24px/1.2 var(--serif);color:#182d5c}
+.prequal-thanks-sub{margin:0 0 16px;font:500 16px/1.4 var(--sans);color:#1c2630}
+.prequal-thanks-label{margin:0 0 10px;font:700 12px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#5f6b77}
+.prequal-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.prequal-steps li{display:flex;align-items:center;gap:12px;margin:0;font:700 16px/1.3 var(--sans);color:#1c2630}
+.prequal-num{flex:none;width:28px;height:28px;border-radius:50%;background:#e89915;color:#182d5c;display:grid;place-items:center;font:800 14px/1 var(--serif)}
+.prequal-thanks-note{margin:0;padding:12px 14px;border-radius:12px;background:#f3f5f7;font:500 14.5px/1.45 var(--sans);color:#5f6b77}
+@media (max-width:640px){
+  .prequal-thanks{padding:18px 16px 20px}
+  .prequal-thanks-lead{font-size:22px}
+  .prequal-thanks-sub{font-size:15px;margin-bottom:14px}
+  .prequal-steps li{font-size:15px}
+}
 body.prequal-open{overflow:hidden}
 @media (min-width:641px){
   .prequal-modal{align-items:center;padding:24px}
@@ -1053,14 +1062,15 @@ body.prequal-open{overflow:hidden}
       <p class="prequal-legal">By submitting, you agree to our <a href="https://letstalkhomemortgage.com/terms/" target="_blank" rel="noopener">Terms of Use</a> and acknowledge our <a href="https://letstalkhomemortgage.com/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
     </div>
     <div class="prequal-thanks" id="prequal-thanks" hidden>
-      <p class="prequal-thanks-lead">You're all set — your next steps are on the way.</p>
-      <p>We just emailed you 3 steps:</p>
-      <ol>
-        <li>1) start your application,</li>
-        <li>2) authorize your credit pull,</li>
-        <li>3) upload your documents and ADU plans.</li>
+      <p class="prequal-thanks-lead">You're all set!</p>
+      <p class="prequal-thanks-sub">Your next steps are on their way to your inbox.</p>
+      <p class="prequal-thanks-label">We just emailed you 3 steps:</p>
+      <ol class="prequal-steps">
+        <li><span class="prequal-num" aria-hidden="true">1</span><span>Start your application</span></li>
+        <li><span class="prequal-num" aria-hidden="true">2</span><span>Authorize your credit pull</span></li>
+        <li><span class="prequal-num" aria-hidden="true">3</span><span>Upload your documents and ADU plans</span></li>
       </ol>
-      <p>Check your inbox, and your spam or promotions folder, if you don't see it in a few minutes.</p>
+      <p class="prequal-thanks-note">Don't see it in a few minutes? Check your spam or promotions folder.</p>
     </div>
   </div>
 </div>
@@ -1207,11 +1217,9 @@ body.prequal-open{overflow:hidden}
   if (embed && "MutationObserver" in window) {
     new MutationObserver(fitEmbed).observe(embed, { attributes: true, attributeFilter: ["style", "height"] });
   }
-  // Dev-only thank-you preview. Localhost / file preview only; never submits the form.
-  if (PREVIEW) {
-    window.fmaduShowPrequalThanks = function () { openPrequal(); showThanks(); };
-    if (/[?&]thanks=1(?:&|$)/.test(location.search)) window.fmaduShowPrequalThanks();
-  }
+  // Thank-you preview. ?thanks=1 shows the panel without submitting the form.
+  window.fmaduShowPrequalThanks = function () { openPrequal(); showThanks(); };
+  if (/[?&]thanks=1(?:&|$)/.test(location.search)) window.fmaduShowPrequalThanks();
 })();
 </script>
 </body>
