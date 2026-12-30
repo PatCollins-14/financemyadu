@@ -336,3 +336,6 @@ The placeholder is replaced with the LeadConnector embed for form `cY9CLa5BeXGJl
 
 **D103. Compliance title is Loan Officer (staged, not live).**
 Compliance asked that Pat be called "Loan Officer", not "Mortgage Loan Originator" and not "advisor". Every visible title added on this branch now says Loan Officer, including "Your Loan Officer" and "Loan Officer · NMLS #1628553 · E Mortgage Capital Inc." Internal names such as `data-cta="advisor"` stay. Privacy Policy and Terms links were not added; that decision is still pending. New wording is pending compliance review.
+
+**D104. Privacy Policy and Terms of Use links (staged, not live).**
+The footer now links Privacy Policy and Terms of Use. The pre-qualification modal shows the same two links directly under the form: "By submitting, you agree to our Terms of Use and acknowledge our Privacy Policy." Both point to letstalkhomemortgage.com and open in a new tab with `rel="noopener"`. This stays on a branch until approved.
