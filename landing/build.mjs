@@ -77,7 +77,7 @@ html = html.replace(/(<h([23])\b[^>]*>)([\s\S]*?)(<\/h\2>)/g, (m, open, lvl, inn
 });
 
 // ---- 3. no orphan words ----
-const THANKS = "You're all set — your next steps are on the way. We just emailed you 3 steps: 1) start your application, 2) authorize your credit pull, 3) upload your documents and ADU plans. Check your inbox, and your spam or promotions folder, if you don't see it in a few minutes.";
+const THANKS = "You're all set! Your next steps are on their way to your inbox. We just emailed you 3 steps: 1 Start your application 2 Authorize your credit pull 3 Upload your documents and ADU plans Don't see it in a few minutes? Check your spam or promotions folder.";
 const thanksBlock = html.match(/<div class="prequal-thanks"[\s\S]*?<\/div>/);
 if (thanksBlock) html = html.replace(thanksBlock[0], '\u0000THANKS\u0000');
 const parts = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/);
