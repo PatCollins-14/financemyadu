@@ -481,28 +481,30 @@ footer .eho img{width:44px;height:auto;flex:none}
 .prequal-modal[hidden]{display:none}
 .prequal-backdrop{position:absolute;inset:0;background:rgba(19,36,75,.62)}
 .prequal-dialog{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;max-width:560px;max-height:min(92vh,920px);background:#fff;border-radius:20px 20px 0 0;box-shadow:0 24px 60px rgba(5,14,36,.35);overflow:hidden}
-.prequal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 12px 14px 20px;border-bottom:1px solid var(--line);flex:none}
-.prequal-head h2{font-size:20px;margin:0}
+.prequal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 16px 16px 20px;border-bottom:1px solid var(--line);background:#fff;flex:none}
+.prequal-head-copy{min-width:0;padding-top:4px}
+.prequal-head h2{font-size:22px;margin:0;color:var(--navy-deep)}
+.prequal-sub{margin:6px 0 0;font:500 15px/1.4 var(--sans);color:var(--muted)}
+.prequal-dialog.is-thanks .prequal-sub{display:none}
 .prequal-close{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--mist);color:var(--navy-deep);cursor:pointer;display:grid;place-items:center}
 .prequal-close:hover{background:var(--sky)}
 .prequal-close svg{pointer-events:none}
-.prequal-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 20px;min-height:0}
-.prequal-embed{width:100%;min-height:520px}
-.prequal-embed iframe{display:block;width:100%!important;min-height:520px;height:min(72vh,760px);border:0;background:#fff}
-.prequal-placeholder{display:grid;place-items:center;min-height:280px;padding:28px 20px;border:1.5px dashed var(--line);border-radius:16px;background:var(--paper);text-align:center}
-.prequal-placeholder p{margin:0;font:700 18px/1.35 var(--serif);color:var(--navy-deep)}
-.prequal-thanks{padding:36px 12px 28px;text-align:center}
-.prequal-thanks p{margin:0;font:700 22px/1.35 var(--serif);color:var(--navy-deep)}
+.prequal-body{flex:1 1 auto;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0;min-height:0;background:#fff}
+.prequal-embed{width:100%;padding:0;background:#fff}
+.prequal-embed iframe{display:block;width:100%!important;min-height:640px;border:0!important;background:#fff!important;border-radius:0;overflow:hidden}
+.prequal-thanks{padding:28px 24px 32px;text-align:left;background:#fff}
+.prequal-thanks-lead{margin:0 0 12px;font:700 22px/1.25 var(--serif);color:var(--navy-deep)}
+.prequal-thanks p{margin:0 0 12px;font:500 16px/1.5 var(--sans);color:var(--ink)}
+.prequal-thanks ol{margin:0 0 14px;padding:0;list-style:none;color:var(--ink);font:500 16px/1.5 var(--sans)}
+.prequal-thanks li{margin:0 0 6px}
 body.prequal-open{overflow:hidden}
 @media (min-width:641px){
   .prequal-modal{align-items:center;padding:24px}
   .prequal-dialog{border-radius:20px;max-height:min(88vh,900px)}
-  .prequal-embed,.prequal-embed iframe{min-height:560px}
 }
 @media (max-width:640px){
   .prequal-dialog{max-height:100%;height:100%;border-radius:0}
   .prequal-modal{align-items:stretch}
-  .prequal-embed,.prequal-embed iframe{min-height:70vh;height:70vh}
 }
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn svg,.sticky-cta,.swipe-dots i{transition:none}}
@@ -531,7 +533,7 @@ body.prequal-open{overflow:hidden}
       <ul class="hero-points">
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f6c86e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Interest-only payments during the 10&#8209;year draw period,</b> so payments stay low while the ADU is being built</span></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f6c86e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>No refinance.</b> Your first mortgage and its rate stay put</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f6c86e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>A dedicated Mortgage Loan Originator</b> walks you through every number</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f6c86e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>A dedicated Loan Officer</b> walks you through every number</span></li>
       </ul>
       <button type="button" class="btn btn-primary" data-open-prequal data-cta="hero" aria-haspopup="dialog" aria-controls="prequal-dialog">Get Pre&#8209;qualified<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="cta-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Opens a short form. Pre&#8209;qualifying is not a loan approval. Prefer to talk? Call <a class="note-tel" href="tel:+16266583929">(626) 658-3929</a>.</p>
@@ -608,7 +610,7 @@ body.prequal-open{overflow:hidden}
         </tbody>
       </table>
     </div>
-    <p class="kit-note">Construction loans, hard money and personal loans are also out there. Each has its own trade-offs. Your Mortgage Loan Originator walks you through which one fits your project.</p>
+    <p class="kit-note">Construction loans, hard money and personal loans are also out there. Each has its own trade-offs. Your Loan Officer walks you through which one fits your project.</p>
   </div>
 </section>
 
@@ -631,7 +633,7 @@ body.prequal-open{overflow:hidden}
         </ul>
       </div>
       <div class="teams">
-        <div class="team"><h3><i>1</i>Your Mortgage Loan Originator</h3><ul><li>Fill Out the Online Application</li><li>Submit Your Documents and Plans</li><li>Get Approved Based on After&#8209;Renovation Value</li><li>Planned Permits Are Not Required</li></ul></div>
+        <div class="team"><h3><i>1</i>Your Loan Officer</h3><ul><li>Fill Out the Online Application</li><li>Submit Your Documents and Plans</li><li>Get Approved Based on After&#8209;Renovation Value</li><li>Planned Permits Are Not Required</li></ul></div>
         <div class="team reno"><h3><i>2</i>The Renovation Review</h3><ul><li>Reviews Only the Project: Budget, Plans and Contractor</li><li>Oversees the Project After Closing</li></ul></div>
       </div>
     </div>
@@ -870,7 +872,7 @@ body.prequal-open{overflow:hidden}
     </div>
     <div class="steps-wrap">
       <ol class="steps">
-        <li><h3>Start your application</h3><p>Click Get Pre&#8209;qualified and fill out the short form. Your Mortgage Loan Originator follows up to go over your home, your first mortgage and the ADU or Remodel you want.</p></li>
+        <li><h3>Start your application</h3><p>Click Get Pre&#8209;qualified and fill out the short form. Your Loan Officer follows up to go over your home, your first mortgage and the ADU or Remodel you want.</p></li>
         <li><h3>Your contractor sends the project details</h3><p>The cost estimate, the plans or drawings, their license and insurance, and a short questionnaire.</p></li>
         <li><h3>The project gets reviewed</h3><p>The Renovation team checks the budget, scope and contractor. A feasibility review, not a second look at your finances.</p></li>
         <li><h3>Your home is appraised as finished</h3><p>The appraiser values your home as if the work were already done. That's the value your line is based on.</p></li>
@@ -912,16 +914,16 @@ body.prequal-open{overflow:hidden}
   </div>
 </section>
 
-<!-- 9b. ABOUT YOUR MORTGAGE LOAN ORIGINATOR -->
+<!-- 9b. ABOUT YOUR LOAN OFFICER -->
 <section class="band white" aria-labelledby="advisor-title">
   <div class="wrap">
     <div class="advisor">
       <div class="adv-id">
         <div class="avatar"><img src="img/pat-collins.webp" alt="Pat Collins" width="360" height="360"></div>
         <div>
-          <span class="eyebrow">About your Mortgage Loan Originator</span>
+          <span class="eyebrow">About your Loan Officer</span>
           <h2 id="advisor-title">Pat Collins</h2>
-          <p class="adv-role">Mortgage Loan Originator &middot; <span class="nw">NMLS #1628553</span> &middot; <span class="nw">E Mortgage Capital Inc.</span></p>
+          <p class="adv-role">Loan Officer &middot; <span class="nw">NMLS #1628553</span> &middot; <span class="nw">E Mortgage Capital Inc.</span></p>
           <p class="adv-tel"><a href="tel:+16266583929" data-cta="advisor-call" class="nw">(626) 658-3929</a></p>
         </div>
       </div>
@@ -950,14 +952,14 @@ body.prequal-open{overflow:hidden}
     <div class="faq">
       <details><summary>Will I lose my first mortgage?</summary><p>No. This is a second loan that sits behind your first mortgage. There's no refinance, so your first mortgage, its rate and its payment stay exactly as they are.</p></details>
       <details><summary>How is this different from a regular HELOC?</summary><p>A regular HELOC is based on what your home is worth today. This one is based on what your home will be worth after the project is finished. To get there, it adds two things: a review of the project, and an appraisal of your home "as finished."</p></details>
-      <details><summary>What happens when I click Get Pre&#8209;qualified?</summary><p>It opens a short form. Fill it out and your Mortgage Loan Originator follows up to go over your home, your project and your options. Sending the form is not a loan approval.</p></details>
+      <details><summary>What happens when I click Get Pre&#8209;qualified?</summary><p>It opens a short form. Fill it out and your Loan Officer follows up to go over your home, your project and your options. Sending the form is not a loan approval.</p></details>
       <details><summary>Can I use my own contractor?</summary><p>Yes. Your contractor gets reviewed: their license and insurance, a short questionnaire, the cost estimate and the plans. If they check out, they build it.</p></details>
       <details><summary>Does it work for a Remodel without an ADU?</summary><p>Yes. Kitchens, bathrooms, additions, interior and exterior Remodels, roofing, siding, decks, porches and pools all qualify, on their own or alongside an ADU.</p></details>
-      <details><summary>Are there draw inspections or a construction consultant?</summary><p>No. There's no bank draw schedule and no HUD consultant, so your contractor works at cash-buyer speed instead of waiting on draw approvals. After closing, project oversight is streamlined, and one final 1004D completion inspection confirms the work is done. Your Mortgage Loan Originator reviews all rates, terms and costs with you transparently, up front.</p></details>
-      <details><summary>What are the payments like while the ADU is being built?</summary><p>Interest-only during the 10&#8209;year draw period, so the payment stays low while the ADU is under construction and before any rent from it comes in. After that, the balance is repaid over 20 years. Interest-only payments don't pay down the balance, and the payment goes up when repayment starts. Your Mortgage Loan Originator shows you the real numbers for your line before you decide.</p></details>
+      <details><summary>Are there draw inspections or a construction consultant?</summary><p>No. There's no bank draw schedule and no HUD consultant, so your contractor works at cash-buyer speed instead of waiting on draw approvals. After closing, project oversight is streamlined, and one final 1004D completion inspection confirms the work is done. Your Loan Officer reviews all rates, terms and costs with you transparently, up front.</p></details>
+      <details><summary>What are the payments like while the ADU is being built?</summary><p>Interest-only during the 10&#8209;year draw period, so the payment stays low while the ADU is under construction and before any rent from it comes in. After that, the balance is repaid over 20 years. Interest-only payments don't pay down the balance, and the payment goes up when repayment starts. Your Loan Officer shows you the real numbers for your line before you decide.</p></details>
       <details><summary>I'm buying a home. Can I use this right after closing?</summary><p>Yes. There's no waiting period after the purchase. Buy the home, then set up the line based on its finished value and start the project.</p></details>
-      <details><summary>Can I use it on a rental property?</summary><p>No. This program is for primary homes and second homes, on single-family or two&#8209;unit properties. If yours is a rental, your Mortgage Loan Originator can walk you through other options.</p></details>
-      <details><summary>What about the rate and costs?</summary><p>Those depend on your credit, your home and the size of the line, so they're covered one on one. Your Mortgage Loan Originator lays them out before you decide anything.</p></details>
+      <details><summary>Can I use it on a rental property?</summary><p>No. This program is for primary homes and second homes, on single-family or two&#8209;unit properties. If yours is a rental, your Loan Officer can walk you through other options.</p></details>
+      <details><summary>What about the rate and costs?</summary><p>Those depend on your credit, your home and the size of the line, so they're covered one on one. Your Loan Officer lays them out before you decide anything.</p></details>
     </div>
   </div>
 </section>
@@ -1028,25 +1030,29 @@ body.prequal-open{overflow:hidden}
   <div class="prequal-backdrop" data-close-prequal tabindex="-1"></div>
   <div class="prequal-dialog" id="prequal-dialog" role="dialog" aria-modal="true" aria-labelledby="prequal-title" tabindex="-1">
     <div class="prequal-head">
-      <h2 id="prequal-title">Get Pre-Qualified</h2>
+      <div class="prequal-head-copy">
+        <h2 id="prequal-title">Get Pre-Qualified</h2>
+        <p class="prequal-sub">A few quick details and we'll email your next steps.</p>
+      </div>
       <button type="button" class="prequal-close" data-close-prequal aria-label="Close form">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
     <div class="prequal-body" id="prequal-form-wrap">
       <div class="prequal-embed" id="ghl-form-embed">
-        <!-- GHL_FORM_EMBED: paste iframe/script here -->
-        <!-- Typical embed:
-             <iframe src="https://api.leadconnectorhq.com/widget/form/FORM_ID" style="width:100%;height:100%;border:none" id="inline-FORM_ID" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="FinanceMyADU pre-qualification" data-height="undefined" data-layout-iframe-id="inline-FORM_ID" data-form-id="FORM_ID" title="FinanceMyADU pre-qualification"></iframe>
-             <script src="https://link.msgsndr.com/js/form_embed.js"></script>
-        -->
-        <div class="prequal-placeholder" id="ghl-form-placeholder">
-          <p>Form coming soon</p>
-        </div>
+        <!-- GHL_FORM_EMBED -->
+        <iframe src="https://api.leadconnectorhq.com/widget/form/cY9CLa5BeXGJlShKDidn" style="width:100%;height:100%;border:none;border-radius:8px" id="inline-cY9CLa5BeXGJlShKDidn" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="REVIEW - Finance My ADU – Get Pre-Qualified" data-height="1060" data-layout-iframe-id="inline-cY9CLa5BeXGJlShKDidn" data-form-id="cY9CLa5BeXGJlShKDidn" data-cookie-consent="true" data-cookie-consent-provider="auto" title="REVIEW - Finance My ADU – Get Pre-Qualified"> </iframe> <script src="https://link.msgsndr.com/js/form_embed.js"></script>
       </div>
     </div>
     <div class="prequal-thanks" id="prequal-thanks" hidden>
-      <p id="prequal-thanks-text">Check your inbox, and your spam folder, for your next 3 steps.</p>
+      <p class="prequal-thanks-lead">You're all set — your next steps are on the way.</p>
+      <p>We just emailed you 3 steps:</p>
+      <ol>
+        <li>1) start your application,</li>
+        <li>2) authorize your credit pull,</li>
+        <li>3) upload your documents and ADU plans.</li>
+      </ol>
+      <p>Check your inbox, and your spam or promotions folder, if you don't see it in a few minutes.</p>
     </div>
   </div>
 </div>
@@ -1112,12 +1118,20 @@ body.prequal-open{overflow:hidden}
       return !el.hasAttribute("hidden") && el.offsetParent !== null;
     });
   }
+  function embedFrame() { return document.querySelector("#ghl-form-embed iframe"); }
+  function fitEmbed() {
+    var frame = embedFrame();
+    if (!frame) return;
+    frame.setAttribute("scrolling", "no");
+    var styled = parseInt(frame.style.height, 10);
+    if (styled > 0) frame.style.minHeight = styled + "px";
+  }
   function openPrequal() {
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("prequal-open");
     if (submitted) showThanks();
-    else { formWrap.hidden = false; thanks.hidden = true; }
+    else { formWrap.hidden = false; thanks.hidden = true; dialog.classList.remove("is-thanks"); fitEmbed(); }
     var closeBtn = dialog.querySelector(".prequal-close");
     (closeBtn || dialog).focus();
   }
@@ -1130,6 +1144,7 @@ body.prequal-open{overflow:hidden}
     submitted = true;
     formWrap.hidden = true;
     thanks.hidden = false;
+    dialog.classList.add("is-thanks");
     if (!modal.hidden) dialog.focus();
   }
   document.querySelectorAll("[data-open-prequal]").forEach(function (btn) {
@@ -1175,10 +1190,20 @@ body.prequal-open{overflow:hidden}
   }
   window.addEventListener("message", function (event) {
     if (!ghlHost(event.origin) && !fromOurFrame(event)) return;
+    fitEmbed();
     if (!isGhlSubmit(event.data)) return;
     if (modal.hidden) return;
     showThanks();
   });
+  var embed = embedFrame();
+  if (embed && "MutationObserver" in window) {
+    new MutationObserver(fitEmbed).observe(embed, { attributes: true, attributeFilter: ["style", "height"] });
+  }
+  // Dev-only thank-you preview. Localhost / file preview only; never submits the form.
+  if (PREVIEW) {
+    window.fmaduShowPrequalThanks = function () { openPrequal(); showThanks(); };
+    if (/[?&]thanks=1(?:&|$)/.test(location.search)) window.fmaduShowPrequalThanks();
+  }
 })();
 </script>
 </body>

@@ -77,15 +77,16 @@ html = html.replace(/(<h([23])\b[^>]*>)([\s\S]*?)(<\/h\2>)/g, (m, open, lvl, inn
 });
 
 // ---- 3. no orphan words ----
-const THANKS = 'Check your inbox, and your spam folder, for your next 3 steps.';
-html = html.replace(THANKS, '\u0000THANKS\u0000');
+const THANKS = "You're all set — your next steps are on the way. We just emailed you 3 steps: 1) start your application, 2) authorize your credit pull, 3) upload your documents and ADU plans. Check your inbox, and your spam or promotions folder, if you don't see it in a few minutes.";
+const thanksBlock = html.match(/<div class="prequal-thanks"[\s\S]*?<\/div>/);
+if (thanksBlock) html = html.replace(thanksBlock[0], '\u0000THANKS\u0000');
 const parts = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/);
 const TAGS = 'h1|h2|h3|h4|p|li|button|summary|figcaption|blockquote|dt|dd|a|span|small|div|em|strong|b';
 // A "word" may contain numeric entities such as &#8209; (no-break hyphen), but never &nbsp;
 const WORD = '(?:[^\\s<>&;]|&#\\d+;)+';
 const lastTwo = new RegExp('(' + WORD + ') (' + WORD + ')(</(?:' + TAGS + ')>)', 'g');
 for (let i = 0; i < parts.length; i += 2) parts[i] = parts[i].replace(lastTwo, '$1&nbsp;$2$3');
-html = parts.join('').replace('\u0000THANKS\u0000', THANKS);
+html = parts.join('').replace('\u0000THANKS\u0000', thanksBlock ? thanksBlock[0] : '');
 
 // ---- 4. checks ----
 const textOf = h => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
@@ -106,7 +107,7 @@ for (const p of banned.patterns) {
 const SOURCE_NAMES = /reno\s*-?fi|quorum|qfcu|federal credit union|powered by|partners\.\w+\.org/i;
 const hit = html.match(SOURCE_NAMES);
 if (hit) problems.push(`source company name: "${hit[0]}"`);
-// Pat's name only in the footer (licensing lines) and the advisor card; everywhere else the page says "your Mortgage Loan Originator"
+// Pat's name only in the footer (licensing lines) and the advisor card; everywhere else the page says "your Loan Officer"
 const noFooter = html.replace(/<footer[\s\S]*?<\/footer>/, ' ').replace(/<section[^>]*aria-labelledby="advisor-title"[\s\S]*?<\/section>/, ' ').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ');
 const pat = noFooter.match(/[^<>"]{0,40}\b(Pat|Collins)\b[^<>"]{0,40}/);
 if (pat) problems.push(`Pat's name outside the footer: "${pat[0].trim()}"`);
@@ -121,11 +122,17 @@ if (/\{\{\w+\}\}/.test(html)) problems.push('leftover template field: ' + html.m
 // This site's own markup collects nothing. The GHL iframe (pasted later) is the only collector.
 if (/<form[\s>]|<input[\s>]|<textarea[\s>]|<select[\s>]/i.test(html)) problems.push('a native form or input is on the page (the GHL embed is the only collector)');
 if (/lendingpad\.com/i.test(html)) problems.push('a LendingPad application link is still on the page');
-if (/loan advisor/i.test(html)) problems.push('leftover "loan advisor" wording (use Mortgage Loan Originator)');
-if (!html.includes('<!-- GHL_FORM_EMBED: paste iframe/script here -->')) problems.push('missing GHL embed placeholder comment');
+if (/loan advisor|mortgage loan originator/i.test(html)) problems.push('leftover advisor or Mortgage Loan Originator wording (use Loan Officer)');
+const visibleNoInternal = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
+if (/\badvis[eo]r\b/i.test(visibleNoInternal)) problems.push('visible "advisor" or "adviser" wording remains (use Loan Officer)');
+if (!html.includes('<!-- GHL_FORM_EMBED -->')) problems.push('missing GHL embed marker comment');
 const htmlNoComments = html.replace(/<!--[\s\S]*?-->/g, ' ');
-if (!/<iframe[\s>]/i.test(htmlNoComments) && !/Form coming(?:&nbsp;|\s)soon/.test(html)) problems.push('missing "Form coming soon" stand-in');
-if (!html.includes(THANKS)) problems.push('thank-you sentence is missing or was altered');
+if (!/api\.leadconnectorhq\.com\/widget\/form\/cY9CLa5BeXGJlShKDidn/.test(htmlNoComments)) problems.push('missing the GoHighLevel pre-qualification iframe');
+const embedScripts = htmlNoComments.match(/link\.msgsndr\.com\/js\/form_embed\.js/g) || [];
+if (embedScripts.length !== 1) problems.push('form_embed.js should load exactly once (found ' + embedScripts.length + ')');
+if (/Form coming(?:&nbsp;|\s)soon/.test(htmlNoComments)) problems.push('the "Form coming soon" stand-in is still on the page');
+const thanksPlain = textOf((html.match(/<div class="prequal-thanks"[\s\S]*?<\/div>/) || [''])[0]).replace(/\s+/g, ' ').trim();
+if (thanksPlain !== THANKS) problems.push('thank-you sentence is missing or was altered');
 const ctaCount = (html.match(/data-open-prequal/g) || []).length;
 if (ctaCount < 6) problems.push('expected every Get Pre-Qualified CTA to open the modal (found ' + ctaCount + ')');
 if (problems.length) { console.error('BUILD FAILED\n - ' + problems.join('\n - ')); process.exit(1); }
