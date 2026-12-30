@@ -46,6 +46,7 @@ p{margin:0 0 14px}
 .btn-primary:hover svg{transform:translateX(3px)}
 .btn-sm{padding:10px 16px;font-size:15px;gap:6px}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--orange-glow);outline-offset:3px}
+button.btn{font-family:var(--sans)}
 .cta-note{font-size:14px;color:var(--muted);margin:12px 0 0}
 .cta-note svg{display:inline-block;vertical-align:-2px;margin-right:4px}
 
@@ -475,6 +476,37 @@ footer .eho img{width:44px;height:auto;flex:none}
   .final h2{font-size:30px}
   .final .btn{width:100%}
 }
+/* pre-qualification modal: GHL iframe sits in #ghl-form-embed */
+.prequal-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.prequal-modal[hidden]{display:none}
+.prequal-backdrop{position:absolute;inset:0;background:rgba(19,36,75,.62)}
+.prequal-dialog{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;max-width:560px;max-height:min(92vh,920px);background:#fff;border-radius:20px 20px 0 0;box-shadow:0 24px 60px rgba(5,14,36,.35);overflow:hidden}
+.prequal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 16px 16px 20px;border-bottom:1px solid var(--line);background:#fff;flex:none}
+.prequal-head-copy{min-width:0;padding-top:4px}
+.prequal-head h2{font-size:22px;margin:0;color:var(--navy-deep)}
+.prequal-sub{margin:6px 0 0;font:500 15px/1.4 var(--sans);color:var(--muted)}
+.prequal-dialog.is-thanks .prequal-sub{display:none}
+.prequal-close{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--mist);color:var(--navy-deep);cursor:pointer;display:grid;place-items:center}
+.prequal-close:hover{background:var(--sky)}
+.prequal-close svg{pointer-events:none}
+.prequal-body{flex:1 1 auto;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0;min-height:0;background:#fff}
+.prequal-embed{width:100%;padding:0;background:#fff}
+.prequal-embed iframe{display:block;width:100%!important;min-height:640px;border:0!important;background:#fff!important;border-radius:0;overflow:hidden}
+.prequal-thanks{padding:28px 24px 32px;text-align:left;background:#fff}
+.prequal-thanks-lead{margin:0 0 12px;font:700 22px/1.25 var(--serif);color:var(--navy-deep)}
+.prequal-thanks p{margin:0 0 12px;font:500 16px/1.5 var(--sans);color:var(--ink)}
+.prequal-thanks ol{margin:0 0 14px;padding:0;list-style:none;color:var(--ink);font:500 16px/1.5 var(--sans)}
+.prequal-thanks li{margin:0 0 6px}
+body.prequal-open{overflow:hidden}
+@media (min-width:641px){
+  .prequal-modal{align-items:center;padding:24px}
+  .prequal-dialog{border-radius:20px;max-height:min(88vh,900px)}
+}
+@media (max-width:640px){
+  .prequal-dialog{max-height:100%;height:100%;border-radius:0}
+  .prequal-modal{align-items:stretch}
+}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn svg,.sticky-cta,.swipe-dots i{transition:none}}
 </style>
 </head>
@@ -501,10 +533,10 @@ footer .eho img{width:44px;height:auto;flex:none}
       <ul class="hero-points">
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f6c86e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Interest-only payments during the 10&#8209;year draw&nbsp;period,</b> so payments stay low while the ADU is being&nbsp;built</span></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f6c86e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>No&nbsp;refinance.</b> Your first mortgage and its rate stay&nbsp;put</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f6c86e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>A dedicated ADU loan&nbsp;advisor</b> walks you through every&nbsp;number</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f6c86e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>A dedicated Loan&nbsp;Officer</b> walks you through every&nbsp;number</span></li>
       </ul>
-      <a class="btn btn-primary" href="https://prod.lendingpad.com/emci/38d77370-2060-489a-a024-4bdc8db0a865/pos#/" target="_blank" rel="noopener" data-cta="hero">Get Pre&#8209;qualified<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="cta-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Opens our secure online application. Pre&#8209;qualifying is not a loan approval. Prefer to talk? Call <a class="note-tel" href="tel:+16266583929">(626)&nbsp;658-3929</a>.</p>
+      <button type="button" class="btn btn-primary" data-open-prequal data-cta="hero" aria-haspopup="dialog" aria-controls="prequal-dialog">Get Pre&#8209;qualified<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="cta-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Opens a short form. Pre&#8209;qualifying is not a loan approval. Prefer to talk? Call <a class="note-tel" href="tel:+16266583929">(626)&nbsp;658-3929</a>.</p>
     </div>
     <div class="hero-visual">
       <div class="house-card">
@@ -578,7 +610,7 @@ footer .eho img{width:44px;height:auto;flex:none}
         </tbody>
       </table>
     </div>
-    <p class="kit-note">Construction loans, hard money and personal loans are also out there. Each has its own trade-offs. Your ADU loan advisor walks you through which one fits your&nbsp;project.</p>
+    <p class="kit-note">Construction loans, hard money and personal loans are also out there. Each has its own trade-offs. Your Loan Officer walks you through which one fits your&nbsp;project.</p>
   </div>
 </section>
 
@@ -601,12 +633,12 @@ footer .eho img{width:44px;height:auto;flex:none}
         </ul>
       </div>
       <div class="teams">
-        <div class="team"><h3><i>1</i>Your ADU Loan&nbsp;Advisor</h3><ul><li>Fill Out the Online&nbsp;Application</li><li>Submit Your Documents and&nbsp;Plans</li><li>Get Approved Based on After&#8209;Renovation Value&nbsp;(ARV)</li><li>Planned Permits Are Not&nbsp;Required</li></ul></div>
+        <div class="team"><h3><i>1</i>Your Loan&nbsp;Officer</h3><ul><li>Fill Out the Online&nbsp;Application</li><li>Submit Your Documents and&nbsp;Plans</li><li>Get Approved Based on After&#8209;Renovation Value&nbsp;(ARV)</li><li>Planned Permits Are Not&nbsp;Required</li></ul></div>
         <div class="team reno"><h3><i>2</i>The Renovation&nbsp;Review</h3><ul><li>Reviews Only the Project: Budget, Plans and&nbsp;Contractor</li><li>Oversees the Project After&nbsp;Closing</li></ul></div>
       </div>
     </div>
     <div class="mid-cta">
-      <a class="btn btn-primary" href="https://prod.lendingpad.com/emci/38d77370-2060-489a-a024-4bdc8db0a865/pos#/" target="_blank" rel="noopener" data-cta="what">Get Pre&#8209;qualified<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button type="button" class="btn btn-primary" data-open-prequal data-cta="what" aria-haspopup="dialog" aria-controls="prequal-dialog">Get Pre&#8209;qualified<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
@@ -775,7 +807,7 @@ footer .eho img{width:44px;height:auto;flex:none}
     <div class="swipe-dots" id="prop-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <p class="fine">Hypothetical examples for illustration only, based on the program's published examples. They are not an offer, a quote or a commitment to lend. Home values, balances, budgets and limits are assumptions and can change. What you can borrow depends on your credit, income, debts, the appraisal of your finished home and the project&nbsp;review.</p>
     <div class="mid-cta">
-      <a class="btn btn-primary" href="https://prod.lendingpad.com/emci/38d77370-2060-489a-a024-4bdc8db0a865/pos#/" target="_blank" rel="noopener" data-cta="examples">Get Pre&#8209;qualified<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button type="button" class="btn btn-primary" data-open-prequal data-cta="examples" aria-haspopup="dialog" aria-controls="prequal-dialog">Get Pre&#8209;qualified<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
@@ -840,7 +872,7 @@ footer .eho img{width:44px;height:auto;flex:none}
     </div>
     <div class="steps-wrap">
       <ol class="steps">
-        <li><h3>Start Your&nbsp;Application</h3><p>Click Get Pre&#8209;qualified and fill out the secure online application. Your ADU loan advisor follows up to go over your home, your first mortgage and the ADU or Remodel you&nbsp;want.</p></li>
+        <li><h3>Start Your&nbsp;Application</h3><p>Click Get Pre&#8209;qualified and fill out the short form. Your Loan Officer follows up to go over your home, your first mortgage and the ADU or Remodel you&nbsp;want.</p></li>
         <li><h3>Your Contractor Sends the Project&nbsp;Details</h3><p>The cost estimate, the plans or drawings, their license and insurance, and a short&nbsp;questionnaire.</p></li>
         <li><h3>The Project Gets&nbsp;Reviewed</h3><p>The Renovation team checks the budget, scope and contractor. A feasibility review, not a second look at your&nbsp;finances.</p></li>
         <li><h3>Your Home Is Appraised as&nbsp;Finished</h3><p>The appraiser values your home as if the work were already done. That's the value your line is based&nbsp;on.</p></li>
@@ -882,16 +914,16 @@ footer .eho img{width:44px;height:auto;flex:none}
   </div>
 </section>
 
-<!-- 9b. ABOUT YOUR ADU LOAN ADVISOR -->
+<!-- 9b. ABOUT YOUR LOAN OFFICER -->
 <section class="band white" aria-labelledby="advisor-title">
   <div class="wrap">
     <div class="advisor">
       <div class="adv-id">
         <div class="avatar"><img src="img/pat-collins.webp" alt="Pat Collins" width="360" height="360"></div>
         <div>
-          <span class="eyebrow">About your ADU loan&nbsp;advisor</span>
+          <span class="eyebrow">About your Loan&nbsp;Officer</span>
           <h2 id="advisor-title">Pat&nbsp;Collins</h2>
-          <p class="adv-role">ADU loan advisor &middot; <span class="nw">NMLS&nbsp;#1628553</span> &middot; <span class="nw">E Mortgage Capital&nbsp;Inc.</span></p>
+          <p class="adv-role">Loan Officer &middot; <span class="nw">NMLS&nbsp;#1628553</span> &middot; <span class="nw">E Mortgage Capital&nbsp;Inc.</span></p>
           <p class="adv-tel"><a href="tel:+16266583929" data-cta="advisor-call" class="nw">(626)&nbsp;658-3929</a></p>
         </div>
       </div>
@@ -903,7 +935,7 @@ footer .eho img{width:44px;height:auto;flex:none}
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lays out every rate, term and cost up front, in plain&nbsp;English</li>
         </ul>
         <div class="adv-ctas">
-          <a class="btn btn-primary" href="https://prod.lendingpad.com/emci/38d77370-2060-489a-a024-4bdc8db0a865/pos#/" target="_blank" rel="noopener" data-cta="advisor">Check Your Numbers / Get&nbsp;Pre-Qualified</a>
+          <button type="button" class="btn btn-primary" data-open-prequal data-cta="advisor" aria-haspopup="dialog" aria-controls="prequal-dialog">Check Your Numbers / Get&nbsp;Pre-Qualified</button>
         </div>
       </div>
     </div>
@@ -920,14 +952,14 @@ footer .eho img{width:44px;height:auto;flex:none}
     <div class="faq">
       <details><summary>Will I lose my first&nbsp;mortgage?</summary><p>No. This is a second loan that sits behind your first mortgage. There's no refinance, so your first mortgage, its rate and its payment stay exactly as they&nbsp;are.</p></details>
       <details><summary>How is this different from a regular&nbsp;HELOC?</summary><p>A regular HELOC is based on what your home is worth today. This one is based on what your home will be worth after the project is finished. To get there, it adds two things: a review of the project, and an appraisal of your home "as&nbsp;finished."</p></details>
-      <details><summary>What happens when I click Get&nbsp;Pre&#8209;qualified?</summary><p>It opens our secure online application with E Mortgage Capital. Fill it out and your ADU loan advisor follows up to go over your home, your project and your options. Starting an application is not a loan&nbsp;approval.</p></details>
+      <details><summary>What happens when I click Get&nbsp;Pre&#8209;qualified?</summary><p>It opens a short form. Fill it out and your Loan Officer follows up to go over your home, your project and your options. Sending the form is not a loan&nbsp;approval.</p></details>
       <details><summary>Can I use my own&nbsp;contractor?</summary><p>Yes. Your contractor gets reviewed: their license and insurance, a short questionnaire, the cost estimate and the plans. If they check out, they build&nbsp;it.</p></details>
       <details><summary>Does it work for a Remodel without an&nbsp;ADU?</summary><p>Yes. Kitchens, bathrooms, additions, interior and exterior Remodels, roofing, siding, decks, porches and pools all qualify, on their own or alongside an&nbsp;ADU.</p></details>
-      <details><summary>Are there draw inspections or a construction&nbsp;consultant?</summary><p>No. There's no bank draw schedule and no HUD consultant, so your contractor works at cash-buyer speed instead of waiting on draw approvals. After closing, project oversight is streamlined, and one final 1004D completion inspection confirms the work is done. Your advisor reviews all rates, terms and costs with you transparently, up&nbsp;front.</p></details>
-      <details><summary>What are the payments like while the ADU is being&nbsp;built?</summary><p>Interest-only during the 10&#8209;year draw period, so the payment stays low while the ADU is under construction and before any rent from it comes in. After that, the balance is repaid over 20 years. Interest-only payments don't pay down the balance, and the payment goes up when repayment starts. Your advisor shows you the real numbers for your line before you&nbsp;decide.</p></details>
+      <details><summary>Are there draw inspections or a construction&nbsp;consultant?</summary><p>No. There's no bank draw schedule and no HUD consultant, so your contractor works at cash-buyer speed instead of waiting on draw approvals. After closing, project oversight is streamlined, and one final 1004D completion inspection confirms the work is done. Your Loan Officer reviews all rates, terms and costs with you transparently, up&nbsp;front.</p></details>
+      <details><summary>What are the payments like while the ADU is being&nbsp;built?</summary><p>Interest-only during the 10&#8209;year draw period, so the payment stays low while the ADU is under construction and before any rent from it comes in. After that, the balance is repaid over 20 years. Interest-only payments don't pay down the balance, and the payment goes up when repayment starts. Your Loan Officer shows you the real numbers for your line before you&nbsp;decide.</p></details>
       <details><summary>I'm buying a home. Can I use this right after&nbsp;closing?</summary><p>Yes. There's no waiting period after the purchase. Buy the home, then set up the line based on its finished value and start the&nbsp;project.</p></details>
-      <details><summary>Can I use it on a rental&nbsp;property?</summary><p>No. This program is for primary homes and second homes, on single-family or two&#8209;unit properties. If yours is a rental, your advisor can walk you through other&nbsp;options.</p></details>
-      <details><summary>What about the rate and&nbsp;costs?</summary><p>Those depend on your credit, your home and the size of the line, so they're covered one on one. Your advisor lays them out before you decide&nbsp;anything.</p></details>
+      <details><summary>Can I use it on a rental&nbsp;property?</summary><p>No. This program is for primary homes and second homes, on single-family or two&#8209;unit properties. If yours is a rental, your Loan Officer can walk you through other&nbsp;options.</p></details>
+      <details><summary>What about the rate and&nbsp;costs?</summary><p>Those depend on your credit, your home and the size of the line, so they're covered one on one. Your Loan Officer lays them out before you decide&nbsp;anything.</p></details>
     </div>
   </div>
 </section>
@@ -946,8 +978,8 @@ footer .eho img{width:44px;height:auto;flex:none}
       <li>Too little equity last time you&nbsp;checked?</li>
       <li>Want to keep your low first-mortgage&nbsp;rate?</li>
     </ul>
-    <a class="btn btn-primary" href="https://prod.lendingpad.com/emci/38d77370-2060-489a-a024-4bdc8db0a865/pos#/" target="_blank" rel="noopener" data-cta="final">Get Pre&#8209;qualified<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <p class="cta-note">Opens our secure online application. Pre&#8209;qualifying is not a loan approval. Or call <a class="note-tel" href="tel:+16266583929">(626)&nbsp;658-3929</a>.</p>
+    <button type="button" class="btn btn-primary" data-open-prequal data-cta="final" aria-haspopup="dialog" aria-controls="prequal-dialog">Get Pre&#8209;qualified<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <p class="cta-note">Opens a short form. Pre&#8209;qualifying is not a loan approval. Or call <a class="note-tel" href="tel:+16266583929">(626)&nbsp;658-3929</a>.</p>
   </div>
 </section>
 </main>
@@ -984,7 +1016,7 @@ footer .eho img{width:44px;height:auto;flex:none}
 </footer>
 
 <div class="sticky-cta" id="sticky" aria-hidden="true">
-  <a class="btn btn-primary" href="https://prod.lendingpad.com/emci/38d77370-2060-489a-a024-4bdc8db0a865/pos#/" target="_blank" rel="noopener" data-cta="sticky" tabindex="-1">Get&nbsp;Pre&#8209;qualified</a>
+  <button type="button" class="btn btn-primary" data-open-prequal data-cta="sticky" tabindex="-1" aria-haspopup="dialog" aria-controls="prequal-dialog">Get&nbsp;Pre&#8209;qualified</button>
   <a class="sticky-call" href="tel:+16266583929" data-cta="sticky-call" tabindex="-1" aria-label="Call (626) 658-3929"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
 </div>
 
@@ -992,6 +1024,37 @@ footer .eho img{width:44px;height:auto;flex:none}
   <p>We use cookies to measure how this page is&nbsp;used.</p>
   <button type="button" id="ck-no">No&nbsp;thanks</button>
   <button type="button" class="ok" id="ck-ok">Accept</button>
+</div>
+
+<div class="prequal-modal" id="prequal-modal" hidden>
+  <div class="prequal-backdrop" data-close-prequal tabindex="-1"></div>
+  <div class="prequal-dialog" id="prequal-dialog" role="dialog" aria-modal="true" aria-labelledby="prequal-title" tabindex="-1">
+    <div class="prequal-head">
+      <div class="prequal-head-copy">
+        <h2 id="prequal-title">Get&nbsp;Pre-Qualified</h2>
+        <p class="prequal-sub">A few quick details and we'll email your next&nbsp;steps.</p>
+      </div>
+      <button type="button" class="prequal-close" data-close-prequal aria-label="Close form">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="prequal-body" id="prequal-form-wrap">
+      <div class="prequal-embed" id="ghl-form-embed">
+        <!-- GHL_FORM_EMBED -->
+        <iframe src="https://api.leadconnectorhq.com/widget/form/cY9CLa5BeXGJlShKDidn" style="width:100%;height:100%;border:none;border-radius:8px" id="inline-cY9CLa5BeXGJlShKDidn" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="REVIEW - Finance My ADU – Get Pre-Qualified" data-height="1060" data-layout-iframe-id="inline-cY9CLa5BeXGJlShKDidn" data-form-id="cY9CLa5BeXGJlShKDidn" data-cookie-consent="false" data-cookie-consent-provider="auto" title="REVIEW - Finance My ADU – Get Pre-Qualified"> </iframe> <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+      </div>
+    </div>
+    <div class="prequal-thanks" id="prequal-thanks" hidden>
+      <p class="prequal-thanks-lead">You're all set — your next steps are on the way.</p>
+      <p>We just emailed you 3 steps:</p>
+      <ol>
+        <li>1) start your application,</li>
+        <li>2) authorize your credit pull,</li>
+        <li>3) upload your documents and ADU plans.</li>
+      </ol>
+      <p>Check your inbox, and your spam or promotions folder, if you don't see it in a few minutes.</p>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1042,9 +1105,104 @@ footer .eho img{width:44px;height:auto;flex:none}
   var sticky = $("sticky"), heroBtn = document.querySelector('[data-cta="hero"]'), finalSec = document.querySelector(".final");
   if ("IntersectionObserver" in window && sticky && heroBtn && finalSec) {
     var heroGone = false, finalIn = false;
-    function upd() { var on = heroGone && !finalIn; sticky.classList.toggle("on", on); sticky.setAttribute("aria-hidden", on ? "false" : "true"); sticky.querySelector("a").tabIndex = on ? 0 : -1; }
+    function upd() { var on = heroGone && !finalIn; sticky.classList.toggle("on", on); sticky.setAttribute("aria-hidden", on ? "false" : "true"); var stickyBtn = sticky.querySelector('[data-cta="sticky"]'); if (stickyBtn) stickyBtn.tabIndex = on ? 0 : -1; }
     new IntersectionObserver(function (e) { heroGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }).observe(heroBtn);
     new IntersectionObserver(function (e) { finalIn = e[0].isIntersecting; upd(); }).observe(finalSec);
+  }
+
+  // Pre-qualification modal. This page never reads, stores or forwards form fields.
+  var modal = $("prequal-modal"), dialog = $("prequal-dialog"), formWrap = $("prequal-form-wrap"), thanks = $("prequal-thanks");
+  var lastFocus = null, submitted = false;
+  function focusables() {
+    return Array.prototype.slice.call(dialog.querySelectorAll('a[href],button:not([disabled]),textarea,input,select,iframe,[tabindex]:not([tabindex="-1"])')).filter(function (el) {
+      return !el.hasAttribute("hidden") && el.offsetParent !== null;
+    });
+  }
+  function embedFrame() { return document.querySelector("#ghl-form-embed iframe"); }
+  function fitEmbed() {
+    var frame = embedFrame();
+    if (!frame) return;
+    frame.setAttribute("scrolling", "no");
+    var styled = parseInt(frame.style.height, 10);
+    if (styled > 0) frame.style.minHeight = styled + "px";
+  }
+  function openPrequal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("prequal-open");
+    if (submitted) showThanks();
+    else { formWrap.hidden = false; thanks.hidden = true; dialog.classList.remove("is-thanks"); fitEmbed(); }
+    var closeBtn = dialog.querySelector(".prequal-close");
+    (closeBtn || dialog).focus();
+  }
+  function closePrequal() {
+    modal.hidden = true;
+    document.body.classList.remove("prequal-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function showThanks() {
+    submitted = true;
+    formWrap.hidden = true;
+    thanks.hidden = false;
+    dialog.classList.add("is-thanks");
+    if (!modal.hidden) dialog.focus();
+  }
+  document.querySelectorAll("[data-open-prequal]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) { e.preventDefault(); openPrequal(); });
+  });
+  modal.addEventListener("click", function (e) {
+    if (e.target && e.target.closest && e.target.closest("[data-close-prequal]")) closePrequal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (modal.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); closePrequal(); return; }
+    if (e.key !== "Tab") return;
+    var list = focusables();
+    if (!list.length) { e.preventDefault(); dialog.focus(); return; }
+    var first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // GHL / LeadConnector form embeds post window messages on submit. The documented
+  // tracking signal used by GTM guides is the array ["set-sticky-contacts", ...].
+  // We only detect that a submit happened; we do not parse or keep the payload.
+  function ghlHost(origin) {
+    try {
+      var host = new URL(origin).hostname;
+      return /(^|\.)(leadconnectorhq\.com|msgsndr\.com|gohighlevel\.com)$/.test(host);
+    } catch (err) { return false; }
+  }
+  function fromOurFrame(event) {
+    var frame = document.querySelector("#ghl-form-embed iframe");
+    return !!(frame && event.source === frame.contentWindow);
+  }
+  function isGhlSubmit(data) {
+    if (Array.isArray(data) && data[0] === "set-sticky-contacts") {
+      return data[1] === "_ud" || (typeof data[2] === "string" && data[2].charAt(0) === "{");
+    }
+    if (data === "msgsndr-form-submit" || data === "formSubmitted" || data === "form_submit") return true;
+    if (data && typeof data === "object") {
+      var t = data.type || data.event || data.action || data.message;
+      if (t === "formSubmitted" || t === "form-submit" || t === "FORM_SUBMIT" || t === "set-sticky-contacts") return true;
+    }
+    return false;
+  }
+  window.addEventListener("message", function (event) {
+    if (!ghlHost(event.origin) && !fromOurFrame(event)) return;
+    fitEmbed();
+    if (!isGhlSubmit(event.data)) return;
+    if (modal.hidden) return;
+    showThanks();
+  });
+  var embed = embedFrame();
+  if (embed && "MutationObserver" in window) {
+    new MutationObserver(fitEmbed).observe(embed, { attributes: true, attributeFilter: ["style", "height"] });
+  }
+  // Dev-only thank-you preview. Localhost / file preview only; never submits the form.
+  if (PREVIEW) {
+    window.fmaduShowPrequalThanks = function () { openPrequal(); showThanks(); };
+    if (/[?&]thanks=1(?:&|$)/.test(location.search)) window.fmaduShowPrequalThanks();
   }
 })();
 </script>

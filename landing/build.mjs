@@ -1,16 +1,18 @@
 // Builds landing/index.html from landing/index.src.html:
-//  1. puts the LendingPad application link into every {{APPLY_URL}}
+//  1. (retired) Get Pre-Qualified CTAs open the on-page GHL form modal; no LendingPad URL is injected
 //  2. adds "(ARV)" after every "after renovation" / "after-renovation" in the page text
 //     ("After-Renovation (ARV) HELOC", "after-renovation value (ARV)"), except inside elements marked
 //     data-no-arv (the headline and tab title read exactly "After Renovation Value HELOC", Pat 2026-11-24)
 //  2b. capitalizes every "Renovation" and "Remodel" (renovations, remodels, remodeled, remodeling too) in the
 //     page text, the title, the description, image alt text and labels (Pat's rule, 2026-11-21)
 //  2c. puts every section and card heading (h2, h3) in Title Case (Pat, 2026-11-24)
-//  3. joins the last two words of every text block with a no-break space (no orphan words)
+//  3. joins the last two words of every text block with a no-break space (no orphan words), except the
+//     thank-you sentence which must stay exact
 //  4. fails on: banned phrases (config/banned-phrases.json; dollar figures and percentages only inside
 //     <article data-scenario>), any name of the program's source company, Pat's name outside the footer and
-//     the advisor card, a missing "(ARV)", a lowercase renovation/remodel, a leftover {{...}}, and any form or
-//     input (the page collects nothing)
+//     the advisor card, a missing "(ARV)", a lowercase renovation/remodel, a leftover {{...}}, any native
+//     form or input (the GHL iframe is the only collector), leftover LendingPad links, leftover "loan advisor"
+//     wording, a missing GHL embed placeholder, or a missing thank-you sentence
 // Run: node landing/build.mjs
 import fs from 'fs';
 import path from 'path';
@@ -26,10 +28,11 @@ function onText(h, fn) {
     .map((part, i) => (i % 2 ? part : fn(part))).join('');
 }
 
-// ---- 1. application link ----
-// E Mortgage Capital LendingPad application (same link as the LTHM check funnel)
-const APPLY_URL = process.env.APPLY_URL || 'https://prod.lendingpad.com/emci/38d77370-2060-489a-a024-4bdc8db0a865/pos#/';
-html = html.split('{{APPLY_URL}}').join(APPLY_URL);
+// ---- 1. application link retired: CTAs open the pre-qualification modal ----
+if (html.includes('{{APPLY_URL}}')) {
+  console.error('BUILD FAILED\n - leftover {{APPLY_URL}} (CTAs should open the pre-qualification modal)');
+  process.exit(1);
+}
 
 // ---- 2. (ARV) after every "after renovation" ----
 const AFTER_RENO = /\b(after(?:-|&#8209;|‑|&nbsp;| )renovation)((?:\s|&nbsp;)+value)?(?!(?:\s|&nbsp;)*\(ARV\))(?!(?:\s|&nbsp;)+value(?:\s|&nbsp;)*\(ARV\))/gi;
@@ -74,13 +77,16 @@ html = html.replace(/(<h([23])\b[^>]*>)([\s\S]*?)(<\/h\2>)/g, (m, open, lvl, inn
 });
 
 // ---- 3. no orphan words ----
+const THANKS = "You're all set — your next steps are on the way. We just emailed you 3 steps: 1) start your application, 2) authorize your credit pull, 3) upload your documents and ADU plans. Check your inbox, and your spam or promotions folder, if you don't see it in a few minutes.";
+const thanksBlock = html.match(/<div class="prequal-thanks"[\s\S]*?<\/div>/);
+if (thanksBlock) html = html.replace(thanksBlock[0], '\u0000THANKS\u0000');
 const parts = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/);
 const TAGS = 'h1|h2|h3|h4|p|li|button|summary|figcaption|blockquote|dt|dd|a|span|small|div|em|strong|b';
 // A "word" may contain numeric entities such as &#8209; (no-break hyphen), but never &nbsp;
 const WORD = '(?:[^\\s<>&;]|&#\\d+;)+';
 const lastTwo = new RegExp('(' + WORD + ') (' + WORD + ')(</(?:' + TAGS + ')>)', 'g');
 for (let i = 0; i < parts.length; i += 2) parts[i] = parts[i].replace(lastTwo, '$1&nbsp;$2$3');
-html = parts.join('');
+html = parts.join('').replace('\u0000THANKS\u0000', thanksBlock ? thanksBlock[0] : '');
 
 // ---- 4. checks ----
 const textOf = h => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
@@ -101,7 +107,7 @@ for (const p of banned.patterns) {
 const SOURCE_NAMES = /reno\s*-?fi|quorum|qfcu|federal credit union|powered by|partners\.\w+\.org/i;
 const hit = html.match(SOURCE_NAMES);
 if (hit) problems.push(`source company name: "${hit[0]}"`);
-// Pat's name only in the footer (licensing lines) and the advisor card; everywhere else the page says "your ADU loan advisor"
+// Pat's name only in the footer (licensing lines) and the advisor card; everywhere else the page says "your Loan Officer"
 const noFooter = html.replace(/<footer[\s\S]*?<\/footer>/, ' ').replace(/<section[^>]*aria-labelledby="advisor-title"[\s\S]*?<\/section>/, ' ').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ');
 const pat = noFooter.match(/[^<>"]{0,40}\b(Pat|Collins)\b[^<>"]{0,40}/);
 if (pat) problems.push(`Pat's name outside the footer: "${pat[0].trim()}"`);
@@ -113,8 +119,22 @@ const lowerReno = (textOf(html) + ' ' + (html.match(/<title[^>]*>[^<]*|content="
 if (lowerReno) problems.push(`lowercase "${lowerReno[0]}" (Pat's rule: Renovation / Remodel)`);
 if (/\[PAT:|DRAFT/i.test(textOf(html))) problems.push('visible placeholder or DRAFT text');
 if (/\{\{\w+\}\}/.test(html)) problems.push('leftover template field: ' + html.match(/\{\{\w+\}\}/)[0]);
-// The page collects nothing: no form and no input. The only actions are the application link, call and email.
-if (/<form[\s>]|<input[\s>]|<textarea[\s>]|<select[\s>]/i.test(html)) problems.push('a form or input is on the page (this page collects nothing)');
+// This site's own markup collects nothing. The GHL iframe (pasted later) is the only collector.
+if (/<form[\s>]|<input[\s>]|<textarea[\s>]|<select[\s>]/i.test(html)) problems.push('a native form or input is on the page (the GHL embed is the only collector)');
+if (/lendingpad\.com/i.test(html)) problems.push('a LendingPad application link is still on the page');
+if (/loan advisor|mortgage loan originator/i.test(html)) problems.push('leftover advisor or Mortgage Loan Originator wording (use Loan Officer)');
+const visibleNoInternal = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
+if (/\badvis[eo]r\b/i.test(visibleNoInternal)) problems.push('visible "advisor" or "adviser" wording remains (use Loan Officer)');
+if (!html.includes('<!-- GHL_FORM_EMBED -->')) problems.push('missing GHL embed marker comment');
+const htmlNoComments = html.replace(/<!--[\s\S]*?-->/g, ' ');
+if (!/api\.leadconnectorhq\.com\/widget\/form\/cY9CLa5BeXGJlShKDidn/.test(htmlNoComments)) problems.push('missing the GoHighLevel pre-qualification iframe');
+const embedScripts = htmlNoComments.match(/link\.msgsndr\.com\/js\/form_embed\.js/g) || [];
+if (embedScripts.length !== 1) problems.push('form_embed.js should load exactly once (found ' + embedScripts.length + ')');
+if (/Form coming(?:&nbsp;|\s)soon/.test(htmlNoComments)) problems.push('the "Form coming soon" stand-in is still on the page');
+const thanksPlain = textOf((html.match(/<div class="prequal-thanks"[\s\S]*?<\/div>/) || [''])[0]).replace(/\s+/g, ' ').trim();
+if (thanksPlain !== THANKS) problems.push('thank-you sentence is missing or was altered');
+const ctaCount = (html.match(/data-open-prequal/g) || []).length;
+if (ctaCount < 6) problems.push('expected every Get Pre-Qualified CTA to open the modal (found ' + ctaCount + ')');
 if (problems.length) { console.error('BUILD FAILED\n - ' + problems.join('\n - ')); process.exit(1); }
 
 fs.writeFileSync(path.join(here, 'index.html'), html);
