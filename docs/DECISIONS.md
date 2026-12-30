@@ -339,3 +339,6 @@ Compliance asked that Pat be called "Loan Officer", not "Mortgage Loan Originato
 
 **D104. Privacy Policy and Terms of Use links (staged, not live).**
 The footer now links Privacy Policy and Terms of Use. The pre-qualification modal shows the same two links directly under the form: "By submitting, you agree to our Terms of Use and acknowledge our Privacy Policy." Both point to letstalkhomemortgage.com and open in a new tab with `rel="noopener"`. This stays on a branch until approved.
+
+**D105. Compliance copy: payment terms, down payment, first-mortgage rate (staged, not live).**
+The 10-year draw and 20-year repayment lengths are gone. The page now says "an interest-only draw period, then a repayment period," and keeps the caution that interest-only payments don't pay down the balance and the payment goes up. Example property 3 no longer says "5% down." The closing heading now reads "Keep your first-mortgage rate and renovate." Program limits (95% / 125%, primary and second homes, 1–2 units) are unchanged pending the owner's confirmation. No rates, APRs or fees were added.
